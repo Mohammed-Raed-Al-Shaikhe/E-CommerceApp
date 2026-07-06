@@ -1,0 +1,59 @@
+<div class="page">
+  <div class="page-header"><div><h1>Orders</h1><p>Manage all customer orders</p></div></div>
+  @if (loading()) { <div class="loading">Loading...</div>
+  } @else {
+    <div class="table-card"><table>
+      <thead><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        @for (o of orders(); track o.id) {
+          <tr>
+            <td><strong>{{ o.orderNumber }}</strong></td>
+            <td><div>{{ o.customerName }}</div><small class="muted">{{ o.customerPhone }}</small></td>
+            <td>{{ o.orderDate | date:'MMM d, y' }}</td>
+            <td><strong>{{ o.totalPrice | number:'1.2-2' }} JD</strong></td>
+            <td><span class="badge" [class]="statusColors[o.status]">{{ o.statusName }}</span></td>
+            <td><button class="btn-icon" (click)="view(o)">👁️</button></td>
+          </tr>
+        }
+      </tbody>
+    </table></div>
+  }
+</div>
+
+@if (selected(); as o) {
+  <div class="modal-overlay" (click)="close()"><div class="modal wide" (click)="$event.stopPropagation()">
+    <div class="modal-header"><h2>{{ o.orderNumber }}</h2><button (click)="close()">✕</button></div>
+    <div class="order-detail">
+      <div class="detail-grid">
+        <div class="detail-block"><label>Customer</label><p>{{ o.customerName }}</p></div>
+        <div class="detail-block"><label>Phone</label><p>{{ o.customerPhone }}</p></div>
+        <div class="detail-block"><label>Order Date</label><p>{{ o.orderDate | date:'medium' }}</p></div>
+        <div class="detail-block"><label>Status</label><p><span class="badge" [class]="statusColors[o.status]">{{ o.statusName }}</span></p></div>
+        <div class="detail-block full"><label>Delivery Address</label><p>{{ o.deliveryCity }}, {{ o.deliveryStreet }}, Bldg {{ o.deliveryBuildingNumber }}</p></div>
+        @if(o.customerNotes){ <div class="detail-block full"><label>Notes</label><p>{{ o.customerNotes }}</p></div> }
+      </div>
+      <div class="items-section">
+        <h3>Items</h3>
+        <table><thead><tr><th>Product</th><th>Unit Price</th><th>Tax%</th><th>Qty</th><th>Net</th>@if(o.status === OrderStatus.New){<th></th>}</tr></thead>
+        <tbody>
+          @for (item of o.items; track item.productId) {
+            <tr>
+              <td><div class="prod-row">@if(item.imageUrl){<img [src]="item.imageUrl" class="mini-img" />}{{ item.productName }}</div></td>
+              <td>{{ item.unitPrice | number:'1.2-2' }} JD</td>
+              <td>{{ item.taxPercentage }}%</td>
+              <td>{{ item.quantity }}</td>
+              <td><strong>{{ item.netPrice | number:'1.2-2' }} JD</strong></td>
+              @if(o.status === OrderStatus.New){ <td><button class="btn-icon delete" (click)="removeItem(o.id, item.productId)">🗑️</button></td> }
+            </tr>
+          }
+          <tr class="total-row"><td colspan="4"><strong>Total</strong></td><td><strong>{{ o.totalPrice | number:'1.2-2' }} JD</strong></td>@if(o.status === OrderStatus.New){<td></td>}</tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="close()">Close</button>
+      @if(o.status === OrderStatus.New){ <button class="btn-danger" (click)="cancel(o.id)">Cancel Order</button><button class="btn-primary" (click)="confirm(o.id)">Confirm Order</button> }
+      @if(o.status === OrderStatus.Confirmed){ <button class="btn-success" (click)="deliver(o.id)">Mark Delivered</button> }
+    </div>
+  </div></div>
+}

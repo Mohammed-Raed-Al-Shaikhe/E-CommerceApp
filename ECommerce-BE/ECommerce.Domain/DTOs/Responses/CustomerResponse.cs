@@ -1,0 +1,3 @@
+namespace ECommerce.Domain.DTOs.Responses;
+public class CustomerResponse { public string Id { get; set; } = string.Empty; public string FullName { get; set; } = string.Empty; public string Email { get; set; } = string.Empty; public string PhoneNumber { get; set; } = string.Empty; public bool IsBanned { get; set; } public DateTime? LastLoginAt { get; set; } public DateTime? LastOrderDate { get; set; } public int TotalOrders { get; set; } public List<AddressResponse> Addresses { get; set; } = []; }
+public class AddressResponse { public int Id { get; set; } public string City { get; set; } = string.Empty; public string Street { get; set; } = string.Empty; public string BuildingNumber { get; set; } = string.Empty; public bool IsDefault { get; set; } }

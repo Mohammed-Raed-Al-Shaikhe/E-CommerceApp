@@ -1,0 +1,8 @@
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f5f6fa; }
+.auth-card { background: white; border-radius: 20px; padding: 48px 40px; width: 100%; max-width: 420px; box-shadow: 0 8px 40px rgba(0,0,0,0.10); }
+.brand { text-align: center; margin-bottom: 32px; h1 { font-size: 28px; font-weight: 900; color: #1a1a2e; margin: 0 0 4px; } p { color: #888; margin: 0; } }
+.alert { background: #fff0f0; border: 1px solid #ffcdd2; color: #c62828; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; }
+.field { margin-bottom: 20px; label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; } input { width: 100%; padding: 12px 16px; border: 2px solid #e8e8f0; border-radius: 10px; font-size: 15px; outline: none; box-sizing: border-box; &:focus { border-color: #6c63ff; } } }
+.btn-primary { width: 100%; padding: 14px; background: linear-gradient(135deg, #6c63ff, #3b1fa3); color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; &:disabled { opacity: 0.6; } }
+.switch { text-align: center; margin-top: 20px; font-size: 14px; color: #888; a { color: #6c63ff; font-weight: 600; text-decoration: none; } }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

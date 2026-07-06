@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Checkout</h1>
+  @if (items.length === 0) { <p>Your cart is empty.</p>
+  } @else {
+    <div class="layout">
+      <div class="form-wrap">
+        <h2>Shipping Address</h2>
+        @if (error()) { <div class="alert">{{ error() }}</div> }
+        <form [formGroup]="form" (ngSubmit)="place()">
+          <div class="field"><label>City *</label><input formControlName="city" /></div>
+          <div class="field"><label>Street *</label><input formControlName="street" /></div>
+          <div class="field"><label>Building Number *</label><input formControlName="buildingNumber" /></div>
+          <div class="field"><label>Notes</label><textarea formControlName="notes" rows="3"></textarea></div>
+          <button type="submit" class="btn-place" [disabled]="loading()">{{ loading() ? 'Placing...' : '✅ Place Order' }}</button>
+        </form>
+      </div>
+      <div class="summary">
+        <h2>Order Summary</h2>
+        @for (item of items; track item.productId) {
+          <div class="sum-row">
+            <span>{{ item.name }} × {{ item.quantity }}</span>
+            <span>{{ (item.price * (1 + item.tax/100) * item.quantity) | number:'1.2-2' }} JD</span>
+          </div>
+        }
+        <div class="sum-total"><strong>Total</strong><strong>{{ total | number:'1.2-2' }} JD</strong></div>
+      </div>
+    </div>
+  }
+</div>

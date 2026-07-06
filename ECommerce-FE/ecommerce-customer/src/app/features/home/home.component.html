@@ -1,0 +1,38 @@
+<div class="hero">
+  <div class="hero-content">
+    <h1>Discover Amazing Products</h1>
+    <p>Shop the latest trends with unbeatable prices</p>
+    <a routerLink="/products" class="btn-hero">Shop Now →</a>
+  </div>
+</div>
+<div class="container">
+  <section class="section">
+    <h2>Browse Categories</h2>
+    <div class="cats-grid">
+      @for (c of categories(); track c.id) {
+        <a [routerLink]="['/category', c.id]" class="cat-card">
+          @if(c.imageUrl){ <img [src]="c.imageUrl" [alt]="c.nameEn" /> }@else{ <div class="cat-icon">🏷️</div> }
+          <span>{{ c.nameEn }}</span>
+        </a>
+      }
+    </div>
+  </section>
+  <section class="section">
+    <h2>Featured Products</h2>
+    <div class="products-grid">
+      @for (p of products(); track p.id) {
+        <a [routerLink]="['/products', p.id]" class="prod-card">
+          <div class="prod-img">
+            @if(p.defaultImageUrl){ <img [src]="p.defaultImageUrl" [alt]="p.nameEn" /> }@else{ <div class="no-img">📦</div> }
+          </div>
+          <div class="prod-info">
+            <p class="cat-badge">{{ p.categoryName }}</p>
+            <h3>{{ p.nameEn }}</h3>
+            <div class="rating">⭐ {{ p.averageRating | number:'1.1-1' }}</div>
+            <div class="price">{{ p.priceWithTax | number:'1.2-2' }} JD</div>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+</div>

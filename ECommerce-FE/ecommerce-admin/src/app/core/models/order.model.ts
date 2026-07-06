@@ -1,0 +1,3 @@
+export enum OrderStatus { New = 1, Confirmed = 2, Cancelled = 3, Delivered = 4 }
+export interface Order { id: number; orderNumber: string; customerName: string; customerPhone: string; customerEmail: string; orderDate: string; totalPrice: number; status: OrderStatus; statusName: string; deliveryCity: string; deliveryStreet: string; deliveryBuildingNumber: string; deliveryDate?: string; customerNotes?: string; reviewRating?: number; reviewFeedback?: string; items: OrderItem[]; }
+export interface OrderItem { productId: number; productName: string; imageUrl?: string; unitPrice: number; taxPercentage: number; quantity: number; netPrice: number; }

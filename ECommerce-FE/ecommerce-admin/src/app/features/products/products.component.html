@@ -1,0 +1,45 @@
+<div class="page">
+  <div class="page-header"><div><h1>Products</h1><p>Manage your product catalog</p></div><button class="btn-primary" (click)="openCreate()">+ Add Product</button></div>
+  @if (loading()) { <div class="loading">Loading...</div>
+  } @else {
+    <div class="table-card"><table>
+      <thead><tr><th>Product</th><th>Category</th><th>Brand</th><th>Price</th><th>Tax</th><th>Rating</th><th>Stock</th><th>Modified By</th><th>Actions</th></tr></thead>
+      <tbody>
+        @for (p of items(); track p.id) {
+          <tr>
+            <td><div class="prod-cell">@if(p.defaultImageUrl){<img [src]="p.defaultImageUrl" class="thumb" />}@else{<div class="thumb-ph">📦</div>}<strong>{{ p.nameEn }}</strong></div></td>
+            <td>{{ p.categoryName }}</td>
+            <td>{{ p.brandName }}</td>
+            <td><strong>{{ p.price | number:'1.2-2' }} JD</strong><br><small class="tax">+{{ p.taxPercentage }}% tax</small></td>
+            <td>{{ p.priceWithTax | number:'1.2-2' }} JD</td>
+            <td>⭐ {{ p.averageRating | number:'1.1-1' }} ({{ p.reviewCount }})</td>
+            <td><span class="badge" [class.green]="p.isAvailable" [class.red]="!p.isAvailable">{{ p.isAvailable ? 'In Stock' : 'Out of Stock' }}</span></td>
+            <td><small>{{ p.lastModifiedBy ?? '—' }}</small></td>
+            <td class="actions"><button class="btn-icon edit" (click)="openEdit(p)">✏️</button><button class="btn-icon delete" (click)="delete(p.id)">🗑️</button></td>
+          </tr>
+        }
+      </tbody>
+    </table></div>
+  }
+</div>
+
+@if (showModal()) {
+  <div class="modal-overlay" (click)="showModal.set(false)"><div class="modal wide" (click)="$event.stopPropagation()">
+    <div class="modal-header"><h2>{{ editing() ? 'Edit' : 'Add' }} Product</h2><button (click)="showModal.set(false)">✕</button></div>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field"><label>Name (EN) *</label><input formControlName="nameEn" /></div>
+        <div class="field"><label>Name (AR) *</label><input formControlName="nameAr" dir="rtl" /></div>
+        <div class="field"><label>Description (EN) *</label><textarea formControlName="descriptionEn" rows="3"></textarea></div>
+        <div class="field"><label>Description (AR) *</label><textarea formControlName="descriptionAr" rows="3" dir="rtl"></textarea></div>
+        <div class="field"><label>Category *</label><select formControlName="categoryId"><option value="0">Select...</option>@for(c of categories(); track c.id){<option [value]="c.id">{{ c.nameEn }}</option>}</select></div>
+        <div class="field"><label>Brand *</label><select formControlName="brandId"><option value="0">Select...</option>@for(b of brands(); track b.id){<option [value]="b.id">{{ b.nameEn }}</option>}</select></div>
+        <div class="field"><label>Price (JD) *</label><input type="number" formControlName="price" min="0" step="0.01" /></div>
+        <div class="field"><label>Tax %</label><input type="number" formControlName="taxPercentage" min="0" step="0.1" /></div>
+        <div class="field full"><label>Image URL</label><input formControlName="imageUrl" placeholder="https://..." /></div>
+        <div class="field full checkbox-field"><label><input type="checkbox" formControlName="isAvailable" /> In Stock</label></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn-secondary" (click)="showModal.set(false)">Cancel</button><button type="submit" class="btn-primary" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save' }}</button></div>
+    </form>
+  </div></div>
+}

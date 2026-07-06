@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>My Wishlist</h1>
+  @if (loading()) { <p>Loading...</p>
+  } @else if (items().length === 0) { <div class="empty"><p>Your wishlist is empty</p><a routerLink="/products" class="btn-link">Browse Products</a></div>
+  } @else {
+    <div class="grid">
+      @for (p of items(); track p.id) {
+        <div class="card">
+          <a [routerLink]="['/products', p.id]" class="img-wrap">@if(p.defaultImageUrl){<img [src]="p.defaultImageUrl"/>}@else{📦}</a>
+          <div class="info"><p class="cat">{{ p.categoryName }}</p><a [routerLink]="['/products', p.id]" class="name">{{ p.nameEn }}</a><div class="price">{{ p.priceWithTax | number:'1.2-2' }} JD</div></div>
+          <div class="acts"><button class="btn-cart" (click)="moveToCart(p)">🛒 Move to Cart</button><button class="btn-rm" (click)="remove(p)">🗑️</button></div>
+        </div>
+      }
+    </div>
+  }
+</div>

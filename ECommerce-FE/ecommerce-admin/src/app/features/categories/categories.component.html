@@ -1,0 +1,35 @@
+<div class="page">
+  <div class="page-header"><div><h1>Categories</h1><p>Manage product categories</p></div><button class="btn-primary" (click)="openCreate()">+ Add Category</button></div>
+  @if (loading()) { <div class="loading">Loading...</div>
+  } @else {
+    <div class="table-card"><table>
+      <thead><tr><th>Name (EN)</th><th>Name (AR)</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        @for (item of items(); track item.id) {
+          <tr>
+            <td><strong>{{ item.nameEn }}</strong></td><td>{{ item.nameAr }}</td>
+            <td><span class="badge blue">{{ item.productCount }}</span></td>
+            <td><span class="badge" [class.green]="item.isActive" [class.red]="!item.isActive">{{ item.isActive ? 'Active' : 'Inactive' }}</span></td>
+            <td class="actions"><button class="btn-icon edit" (click)="openEdit(item)">✏️</button><button class="btn-icon delete" (click)="delete(item.id)">🗑️</button></td>
+          </tr>
+        }
+      </tbody>
+    </table></div>
+  }
+</div>
+@if (showModal()) {
+  <div class="modal-overlay" (click)="showModal.set(false)"><div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header"><h2>{{ editing() ? 'Edit' : 'Add' }} Category</h2><button (click)="showModal.set(false)">✕</button></div>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field"><label>Name (EN) *</label><input formControlName="nameEn" /></div>
+        <div class="field"><label>Name (AR) *</label><input formControlName="nameAr" dir="rtl" /></div>
+        <div class="field"><label>Description (EN) *</label><textarea formControlName="descriptionEn" rows="2"></textarea></div>
+        <div class="field"><label>Description (AR) *</label><textarea formControlName="descriptionAr" rows="2" dir="rtl"></textarea></div>
+        <div class="field full"><label>Image URL</label><input formControlName="imageUrl" placeholder="https://..." /></div>
+        <div class="field full checkbox-field"><label><input type="checkbox" formControlName="isActive" /> Active</label></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn-secondary" (click)="showModal.set(false)">Cancel</button><button type="submit" class="btn-primary" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save' }}</button></div>
+    </form>
+  </div></div>
+}

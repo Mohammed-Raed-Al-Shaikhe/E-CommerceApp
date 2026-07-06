@@ -1,0 +1,32 @@
+<div class="shell" [class.collapsed]="!open()">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="logo">🛍️</span>
+      @if (open()) { <span class="logo-text">E-Commerce</span> }
+    </div>
+    <nav class="sidebar-nav">
+      @for (item of nav; track item.route) {
+        <a [routerLink]="item.route" routerLinkActive="active" class="nav-item">
+          <span class="nav-icon">{{ item.icon }}</span>
+          @if (open()) { <span>{{ item.label }}</span> }
+        </a>
+      }
+    </nav>
+    <div class="sidebar-foot">
+      <button class="nav-item logout" (click)="auth.logout()">
+        <span class="nav-icon">🚪</span>
+        @if (open()) { <span>Logout</span> }
+      </button>
+    </div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="toggle" (click)="open.set(!open())">☰</button>
+      <div class="user-chip">
+        <span class="avatar">{{ auth.currentUser()?.fullName?.[0] }}</span>
+        <span>{{ auth.currentUser()?.fullName }}</span>
+      </div>
+    </header>
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>

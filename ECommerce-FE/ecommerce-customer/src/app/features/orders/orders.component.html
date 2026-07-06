@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>My Orders</h1>
+  @if (loading()) { <p>Loading...</p>
+  } @else if (orders().length === 0) { <div class="empty">No orders yet.</div>
+  } @else {
+    <div class="orders-list">
+      @for (o of orders(); track o.id) {
+        <div class="order-card" (click)="selected.set(selected()?.id === o.id ? null : o)">
+          <div class="order-head">
+            <div><strong>{{ o.orderNumber }}</strong><small>{{ o.orderDate | date:'mediumDate' }}</small></div>
+            <div class="right"><span class="badge" [class]="statusColors[o.status]">{{ o.statusName }}</span><strong>{{ o.totalPrice | number:'1.2-2' }} JD</strong></div>
+          </div>
+          @if(selected()?.id === o.id) {
+            <div class="order-body">
+              <p class="addr">📍 {{ o.deliveryCity }}, {{ o.deliveryStreet }}, Bldg {{ o.deliveryBuildingNumber }}</p>
+              @for (item of o.items; track item.productId) {
+                <div class="item-row"><span>{{ item.productName }} × {{ item.quantity }}</span><span>{{ item.netPrice | number:'1.2-2' }} JD</span></div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

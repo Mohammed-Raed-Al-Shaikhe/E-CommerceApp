@@ -1,0 +1,18 @@
+.layout { display: flex; gap: 24px; max-width: 1300px; margin: 0 auto; padding: 24px; }
+.sidebar { width: 220px; flex-shrink: 0; h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; color: #888; margin: 0 0 12px; } }
+.cat-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: none; border: none; border-radius: 10px; text-align: left; font-size: 14px; font-weight: 500; cursor: pointer; margin-bottom: 4px; color: #444; transition: all 0.15s; span { background: #e8e8f0; border-radius: 10px; padding: 1px 8px; font-size: 12px; } &:hover { background: #f5f5fc; } &.active { background: #ede9ff; color: #6c63ff; font-weight: 700; span { background: #6c63ff; color: white; } } }
+.main { flex: 1; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; span { font-size: 14px; color: #888; } select { padding: 8px 12px; border: 2px solid #e8e8f0; border-radius: 10px; outline: none; font-size: 14px; cursor: pointer; } }
+.loading, .empty { text-align: center; padding: 60px; color: #888; font-size: 16px; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 20px; }
+.prod-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.prod-img { display: block; height: 200px; background: #f5f6fa; position: relative; text-decoration: none; display: flex; align-items: center; justify-content: center; img { width: 100%; height: 100%; object-fit: cover; } .no-img { font-size: 48px; } }
+.out-badge { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); color: white; font-size: 11px; border-radius: 6px; padding: 3px 8px; }
+.prod-body { padding: 16px; }
+.cat-lbl { font-size: 11px; color: #aaa; font-weight: 600; text-transform: uppercase; margin: 0 0 4px; }
+.prod-name { display: block; font-size: 15px; font-weight: 700; color: #1a1a2e; text-decoration: none; margin-bottom: 4px; &:hover { color: #6c63ff; } }
+.meta { font-size: 12px; color: #888; margin-bottom: 10px; }
+.price-row { display: flex; align-items: center; justify-content: space-between; }
+.price { font-size: 18px; font-weight: 800; color: #6c63ff; }
+.tax { font-size: 11px; color: #aaa; }
+.btn-add { background: linear-gradient(135deg, #6c63ff, #3b1fa3); color: white; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; &:disabled { opacity: 0.5; cursor: not-allowed; } }

@@ -1,0 +1,44 @@
+<div class="dashboard">
+  <div class="page-header"><h1>Dashboard</h1><p>Store performance overview</p></div>
+  @if (loading()) { <div class="loading">Loading...</div>
+  } @else {
+    <div class="stat-cards">
+      <div class="stat-card purple"><div class="stat-icon">💰</div><div><div class="stat-val">{{ totalRevenue | number:'1.0-0' }} JD</div><div class="stat-lbl">Total Revenue (12mo)</div></div></div>
+      <div class="stat-card blue"><div class="stat-icon">📦</div><div><div class="stat-val">{{ totalOrders }}</div><div class="stat-lbl">Total Orders (12mo)</div></div></div>
+      <div class="stat-card orange"><div class="stat-icon">⏳</div><div><div class="stat-val">{{ activeCount }}</div><div class="stat-lbl">Active Orders</div></div></div>
+      <div class="stat-card green"><div class="stat-icon">🔥</div><div><div class="stat-val">{{ products()?.trendingProducts?.[0]?.productName ?? '—' }}</div><div class="stat-lbl">Trending This Week</div></div></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Daily Sales (Last 30 Days)</h3>
+        <div class="bar-chart">
+          @for (p of sales()?.dailySales; track p.day) {
+            <div class="bar-col"><div class="bar" [style.height.%]="(p.total / maxDaily) * 100" [title]="p.day + ': ' + p.total + ' JD'"></div><span class="bar-lbl">{{ p.day }}</span></div>
+          }
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Active Orders by Status</h3>
+        @for (item of sales()?.activeOrders; track item.status) {
+          <div class="pie-row"><div class="pie-info"><span>{{ item.status }}</span><div class="pie-bar"><div class="pie-fill" [style.width.%]="item.percentage"></div></div></div><span class="pie-val">{{ item.count }} ({{ item.percentage }}%)</span></div>
+        }
+      </div>
+      <div class="chart-card">
+        <h3>Top 10 Products</h3>
+        <div class="rank-list">
+          @for (item of products()?.topProducts; track item.productName; let i = $index) {
+            <div class="rank-row"><span class="rank-n">#{{ i+1 }}</span><span class="rank-name">{{ item.productName }}</span><span class="rank-val">{{ item.totalQuantity }} sold</span></div>
+          }
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Top Categories</h3>
+        <div class="rank-list">
+          @for (item of products()?.topCategories; track item.categoryName; let i = $index) {
+            <div class="rank-row"><span class="rank-n">#{{ i+1 }}</span><span class="rank-name">{{ item.categoryName }}</span><span class="rank-val">{{ item.totalQuantity }} sold</span></div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

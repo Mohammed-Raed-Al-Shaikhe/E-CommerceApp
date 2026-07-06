@@ -1,0 +1,36 @@
+<div class="page">
+  <div class="page-header"><div><h1>Customers</h1><p>View and manage registered customers</p></div></div>
+  @if (loading()) { <div class="loading">Loading...</div>
+  } @else {
+    <div class="table-card"><table>
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Last Login</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        @for (c of customers(); track c.id) {
+          <tr>
+            <td><strong>{{ c.fullName }}</strong></td><td>{{ c.email }}</td><td>{{ c.phoneNumber }}</td>
+            <td><span class="badge blue">{{ c.totalOrders }}</span></td>
+            <td>{{ c.lastLoginAt ? (c.lastLoginAt | date:'MMM d') : '—' }}</td>
+            <td><span class="badge" [class.green]="!c.isBanned" [class.red]="c.isBanned">{{ c.isBanned ? 'Banned' : 'Active' }}</span></td>
+            <td><button class="btn-icon" (click)="view(c)">👁️</button></td>
+          </tr>
+        }
+      </tbody>
+    </table></div>
+  }
+</div>
+@if (selected(); as c) {
+  <div class="modal-overlay" (click)="close()"><div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header"><h2>{{ c.fullName }}</h2><button (click)="close()">✕</button></div>
+    <div class="detail-grid">
+      <div class="detail-block"><label>Email</label><p>{{ c.email }}</p></div>
+      <div class="detail-block"><label>Phone</label><p>{{ c.phoneNumber }}</p></div>
+      <div class="detail-block"><label>Total Orders</label><p>{{ c.totalOrders }}</p></div>
+      <div class="detail-block"><label>Last Order</label><p>{{ c.lastOrderDate ? (c.lastOrderDate | date:'mediumDate') : '—' }}</p></div>
+      <div class="detail-block full"><label>Addresses</label>@for(a of c.addresses; track a.id){<p>{{ a.city }}, {{ a.street }}, Bldg {{ a.buildingNumber }} {{ a.isDefault ? '(Default)' : '' }}</p>}</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="close()">Close</button>
+      <button class="btn-primary" [style.background]="c.isBanned ? 'linear-gradient(135deg,#43e97b,#38f9d7)' : 'linear-gradient(135deg,#ff6b6b,#c62828)'" (click)="toggleBan(c)">{{ c.isBanned ? '✅ Activate' : '🚫 Ban' }}</button>
+    </div>
+  </div></div>
+}

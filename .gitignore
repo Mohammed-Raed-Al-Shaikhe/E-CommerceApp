@@ -1,0 +1,25 @@
+# Visual Studio
+.vs/
+**/.vs/
+
+# Build folders
+bin/
+obj/
+
+# Node
+node_modules/
+
+# Angular
+dist/
+.angular/
+.cache/
+
+# Visual Studio Code
+.vscode/
+
+# User files
+*.user
+*.suo
+
+# Logs
+*.log

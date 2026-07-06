@@ -1,0 +1,11 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand"><div class="brand-icon">🛍️</div><h1>E-Commerce</h1><p>Admin Portal</p></div>
+    @if (error()) { <div class="alert">{{ error() }}</div> }
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field"><label>Email</label><input type="email" formControlName="email" placeholder="admin@store.com" /></div>
+      <div class="field"><label>Password</label><input type="password" formControlName="password" placeholder="••••••••" /></div>
+      <button type="submit" class="btn-primary" [disabled]="loading()">{{ loading() ? 'Signing in...' : 'Sign In' }}</button>
+    </form>
+  </div>
+</div>

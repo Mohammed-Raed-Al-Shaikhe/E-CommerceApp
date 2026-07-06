@@ -1,0 +1,2 @@
+export interface SalesDashboard { dailySales: {day:string;total:number}[]; monthlySales: {month:string;total:number}[]; dailyOrders: {day:string;count:number}[]; monthlyOrders: {month:string;count:number}[]; activeOrders: {status:string;count:number;percentage:number}[]; }
+export interface ProductsDashboard { topProducts: {productName:string;totalQuantity:number}[]; topCategories: {categoryName:string;totalQuantity:number}[]; trendingProducts: {productName:string;totalQuantity:number}[]; productSales: {day:string;quantity:number}[]; }

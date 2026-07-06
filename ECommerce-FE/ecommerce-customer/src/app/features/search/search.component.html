@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>Results for "{{ keyword() }}"</h1>
+  @if (loading()) { <p>Searching...</p>
+  } @else if (results().length === 0) { <div class="empty">No products found for "{{ keyword() }}"</div>
+  } @else {
+    <p class="count">{{ results().length }} products found</p>
+    <div class="grid">
+      @for (p of results(); track p.id) {
+        <div class="card">
+          <a [routerLink]="['/products', p.id]" class="card-img">@if(p.defaultImageUrl){<img [src]="p.defaultImageUrl"/>}@else{📦}</a>
+          <div class="card-body"><p class="cat">{{ p.categoryName }}</p><a [routerLink]="['/products', p.id]" class="pname">{{ p.nameEn }}</a><div class="price">{{ p.priceWithTax | number:'1.2-2' }} JD</div><button class="btn-add" (click)="addToCart(p)">🛒 Add</button></div>
+        </div>
+      }
+    </div>
+  }
+</div>

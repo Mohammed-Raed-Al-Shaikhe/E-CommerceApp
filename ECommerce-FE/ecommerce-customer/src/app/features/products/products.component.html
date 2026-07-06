@@ -1,0 +1,38 @@
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Categories</h3>
+    <button class="cat-btn" [class.active]="selCat() === 0" (click)="selectCat(0)">All Products</button>
+    @for (c of categories(); track c.id) {
+      <button class="cat-btn" [class.active]="selCat() === c.id" (click)="selectCat(c.id)">{{ c.nameEn }} <span>{{ c.productCount }}</span></button>
+    }
+  </aside>
+  <div class="main">
+    <div class="toolbar">
+      <span>{{ filtered().length }} products</span>
+      <select (change)="onSort($event)"><option value="default">Default</option><option value="price_asc">Price ↑</option><option value="price_desc">Price ↓</option><option value="rating">Rating</option></select>
+    </div>
+    @if (loading()) { <div class="loading">Loading...</div>
+    } @else if (filtered().length === 0) { <div class="empty">No products found</div>
+    } @else {
+      <div class="products-grid">
+        @for (p of filtered(); track p.id) {
+          <div class="prod-card">
+            <a [routerLink]="['/products', p.id]" class="prod-img">
+              @if(p.defaultImageUrl){ <img [src]="p.defaultImageUrl" [alt]="p.nameEn" /> }@else{ <div class="no-img">📦</div> }
+              @if(!p.isAvailable){ <div class="out-badge">Out of Stock</div> }
+            </a>
+            <div class="prod-body">
+              <p class="cat-lbl">{{ p.categoryName }} · {{ p.brandName }}</p>
+              <a [routerLink]="['/products', p.id]" class="prod-name">{{ p.nameEn }}</a>
+              <div class="meta">⭐ {{ p.averageRating | number:'1.1-1' }} ({{ p.reviewCount }})</div>
+              <div class="price-row">
+                <div><div class="price">{{ p.priceWithTax | number:'1.2-2' }} JD</div><div class="tax">incl. {{ p.taxPercentage }}% tax</div></div>
+                <button class="btn-add" [disabled]="!p.isAvailable" (click)="addToCart(p)">🛒 Add</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

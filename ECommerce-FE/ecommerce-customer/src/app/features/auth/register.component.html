@@ -1,0 +1,17 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand"><h1>🛍️ ShopEase</h1><p>Create your account</p></div>
+    @if (error()) { <div class="alert">{{ error() }}</div> }
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="row2">
+        <div class="field"><label>First Name</label><input formControlName="firstName" /></div>
+        <div class="field"><label>Last Name</label><input formControlName="lastName" /></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" formControlName="email" /></div>
+      <div class="field"><label>Phone</label><input formControlName="phoneNumber" /></div>
+      <div class="field"><label>Password</label><input type="password" formControlName="password" /></div>
+      <button type="submit" class="btn-primary" [disabled]="loading()">{{ loading() ? 'Creating...' : 'Create Account' }}</button>
+    </form>
+    <p class="switch">Already have an account? <a routerLink="/auth/login">Sign in</a></p>
+  </div>
+</div>

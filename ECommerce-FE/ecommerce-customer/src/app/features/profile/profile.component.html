@@ -1,0 +1,38 @@
+<div class="container">
+  <h1>My Profile</h1>
+  <div class="sections">
+    <div class="section-card">
+      <h2>Personal Info</h2>
+      @if(msg()){<div class="success">{{ msg() }}</div>}
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+        <div class="row2"><div class="field"><label>First Name</label><input formControlName="firstName"/></div><div class="field"><label>Last Name</label><input formControlName="lastName"/></div></div>
+        <div class="field"><label>Phone</label><input formControlName="phoneNumber"/></div>
+        <button type="submit" class="btn-save">Save Changes</button>
+      </form>
+    </div>
+    <div class="section-card">
+      <h2>Add Address</h2>
+      @if(addrMsg()){<div class="success">{{ addrMsg() }}</div>}
+      <form [formGroup]="addrForm" (ngSubmit)="addAddress()">
+        <div class="field"><label>City</label><input formControlName="city"/></div>
+        <div class="field"><label>Street</label><input formControlName="street"/></div>
+        <div class="field"><label>Building #</label><input formControlName="buildingNumber"/></div>
+        <div class="field check"><label><input type="checkbox" formControlName="isDefault"/> Set as default</label></div>
+        <button type="submit" class="btn-save">Add Address</button>
+      </form>
+    </div>
+    <div class="section-card full">
+      <h2>Order History</h2>
+      <div class="order-list">
+        @for (o of orders(); track o.id) {
+          <div class="order-row">
+            <span class="num">{{ o.orderNumber }}</span>
+            <span>{{ o.orderDate | date:'mediumDate' }}</span>
+            <span class="badge" [class]="statusColors[o.status]">{{ o.statusName }}</span>
+            <span><strong>{{ o.totalPrice | number:'1.2-2' }} JD</strong></span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

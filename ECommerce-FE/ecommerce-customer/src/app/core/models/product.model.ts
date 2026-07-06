@@ -1,0 +1,2 @@
+export interface Product { id: number; nameEn: string; nameAr: string; descriptionEn: string; descriptionAr: string; price: number; taxPercentage: number; priceWithTax: number; categoryId: number; categoryName: string; brandId: number; brandName: string; isAvailable: boolean; defaultImageUrl?: string; imageUrls: string[]; averageRating: number; reviewCount: number; isInWishlist: boolean; }
+export interface Review { id: number; customerName: string; rating: number; feedback?: string; createdAt: string; }

@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="brand" routerLink="/">🛍️ ShopEase</a>
+    <div class="search-wrap">
+      <input class="search-input" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" (keyup.enter)="search()" placeholder="Search products..." />
+      <button class="search-btn" (click)="search()">🔍</button>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/wishlist" class="icon-link" title="Wishlist">❤️</a>
+        <a routerLink="/cart" class="cart-link">
+          🛒 <span class="cart-num">{{ cart.totalItems() }}</span>
+        </a>
+        <a routerLink="/profile">{{ auth.currentUser()?.fullName }}</a>
+        <button class="btn-logout" (click)="auth.logout()">Logout</button>
+      } @else {
+        <a routerLink="/auth/login" class="btn-nav">Login</a>
+        <a routerLink="/auth/register" class="btn-nav primary">Sign Up</a>
+      }
+    </div>
+  </div>
+</nav>
